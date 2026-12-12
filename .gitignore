@@ -1,0 +1,13 @@
+# 他者製・自動同期のスキル (このリポジトリでは管理しない)
+/security-audit/
+/herdr
+/synced/
+.trash/
+
+# Igeta リポジトリ (CreaNest/Igeta) で管理しているスキルへのシンボリックリンク
+/create-prd-overview
+/plan-by-feature
+/prd-to-basic-design
+/specify
+
+.DS_Store
