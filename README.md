@@ -15,6 +15,12 @@
 | [herdr-devin-audit](herdr-devin-audit/SKILL.md) | Devin を 4 体並列に起動し、プロジェクト全体を監査する (正しさ・セキュリティ・設計・テストと運用) | `/herdr-devin-audit` |
 | [herdr-devin-audit-security](herdr-devin-audit-security/SKILL.md) | herdr-devin-audit のセキュリティ部分を security-audit の完全監査の手順で行う | `/herdr-devin-audit-security` |
 
+### Claude Code のサブエージェント
+
+| スキル | 内容 | 起動 |
+|---|---|---|
+| [subagent-team](subagent-team/SKILL.md) | Agent ツールのサブエージェントで作業を分担する。役割・体数・並列か直列かは Claude がその都度決め、結果は Claude が確かめてから報告する | `/subagent-team` |
+
 ### PR
 
 | スキル | 内容 | 起動 |
