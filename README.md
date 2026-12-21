@@ -11,6 +11,7 @@
 | [devin-swe2](devin-swe2/SKILL.md) | Devin CLI 経由で SWE-2 に、範囲がはっきりした実装タスクを任せる。herdr の中では専用ペインで動かす | 依頼に応じて自動 |
 | [herdr-devin](herdr-devin/SKILL.md) | herdr の今のペインの下に Devin を起動し、Claude が指示役、Devin が実行役になる | `/herdr-devin` |
 | [herdr-devin-serial](herdr-devin-serial/SKILL.md) | 1 つの worktree で Claude がテストを書き、Devin1 が実装し、Devin2 が壊す。push 前に local CI を通す | `/herdr-devin-serial` |
+| [herdr-devin-fast](herdr-devin-fast/SKILL.md) | herdr-devin-serial の速い版。Claude がテストを書き Devin1 が実装する往復だけを回して最短で目視テストへ。壊す役は危ないタスクを除き merge 前にまとめて 1 回だけ並列で回す | `/herdr-devin-fast` |
 | [herdr-devin-review](herdr-devin-review/SKILL.md) | Claude が実装した変更を、Devin に写しの上で壊させ、再現できた不具合だけを直す | `/herdr-devin-review` |
 | [herdr-devin-audit](herdr-devin-audit/SKILL.md) | Devin を 4 体並列に起動し、プロジェクト全体を監査する (正しさ・セキュリティ・設計・テストと運用) | `/herdr-devin-audit` |
 | [herdr-devin-audit-security](herdr-devin-audit-security/SKILL.md) | herdr-devin-audit のセキュリティ部分を security-audit の完全監査の手順で行う | `/herdr-devin-audit-security` |
