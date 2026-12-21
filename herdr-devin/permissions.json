@@ -1,0 +1,29 @@
+{
+  "allow": [
+    "Exec(git status)", "Exec(git diff)", "Exec(git log)", "Exec(git show)", "Exec(git blame)",
+    "Exec(git branch --show-current)", "Exec(git ls-files)", "Exec(git rev-parse)", "Exec(git grep)",
+    "Exec(ls)", "Exec(pwd)", "Exec(cat)", "Exec(head)", "Exec(tail)", "Exec(wc)", "Exec(tree)",
+    "Exec(grep)", "Exec(rg)", "Exec(find)", "Exec(fd)", "Exec(diff)", "Exec(jq)", "Exec(which)", "Exec(sed -n)",
+    "Exec(mkdir)", "Exec(touch)", "Exec(printf)",
+    "Exec(npm test)", "Exec(npm run)", "Exec(npx)",
+    "Exec(pnpm test)", "Exec(pnpm run)", "Exec(pnpm exec)", "Exec(pnpm typecheck)", "Exec(pnpm lint)", "Exec(pnpm format:check)",
+    "Exec(yarn test)", "Exec(yarn run)",
+    "Exec(node)",
+    "Exec(pytest)", "Exec(python -m pytest)", "Exec(uv run)",
+    "Exec(go test)", "Exec(go build)", "Exec(go vet)",
+    "Exec(cargo test)", "Exec(cargo build)", "Exec(cargo check)", "Exec(cargo clippy)", "Exec(cargo fmt)",
+    "Exec(make)"
+  ],
+  "deny": [
+    "Exec(git commit)", "Exec(git push)", "Exec(git reset --hard)", "Exec(git clean)", "Exec(git rebase)",
+    "Exec(gh pr create)", "Exec(gh pr merge)", "Exec(gh release)",
+    "Exec(rm -rf)", "Exec(rm -fr)", "Exec(sudo)",
+    "Exec(npm publish)", "Exec(pnpm publish)", "Exec(yarn publish)", "Exec(cargo publish)",
+    "Exec(terraform apply)", "Exec(terraform destroy)", "Exec(kubectl)", "Exec(helm)",
+    "Exec(vercel)", "Exec(firebase deploy)", "Exec(fly deploy)", "Exec(wrangler deploy)",
+    "Exec(aws)", "Exec(gcloud)", "Exec(az)"
+  ],
+  "ask": [
+    "Read(**/.env*)", "Write(**/.env*)"
+  ]
+}

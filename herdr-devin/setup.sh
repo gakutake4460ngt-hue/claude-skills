@@ -17,10 +17,12 @@ if [ -n "$existing" ]; then
   echo "NAME=$name PANE=$existing STATUS=reused"; exit 0
 fi
 
+# 許可の範囲: herdr-devin/permissions.json
+devin_cfg=$("$HOME/.claude/skills/herdr-devin/devin-config.sh")
 cwd="${1:-$PWD}"
 pane=$(herdr pane split --current --direction down --cwd "$cwd" --no-focus | jq -r '.result.pane.pane_id')
 
-if out=$(herdr agent start "$name" --kind devin --pane "$pane" --timeout 60000 -- --model swe-2-1-high 2>&1); then
+if out=$(herdr agent start "$name" --kind devin --pane "$pane" --timeout 60000 -- --model swe-2-1-high --config "$devin_cfg" --permission-mode accept-edits 2>&1); then
   status=started
 else
   if printf '%s' "$out" | grep -q agent_not_ready; then status=not_ready; else echo "$out" >&2; exit 1; fi

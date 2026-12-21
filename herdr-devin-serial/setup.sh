@@ -8,6 +8,8 @@ if [ "${HERDR_ENV:-}" != 1 ] || [ -z "${HERDR_PANE_ID:-}" ]; then
   echo "ERROR: herdr の中で動いていません" >&2; exit 1
 fi
 
+# 許可の範囲: herdr-devin/permissions.json
+devin_cfg=$("$HOME/.claude/skills/herdr-devin/devin-config.sh")
 cwd="${1:-$PWD}"
 suffix=$(printf '%s' "$HERDR_PANE_ID" | tr '[:upper:]' '[:lower:]' | tr -c 'a-z0-9' '-' | sed 's/-*$//')
 impl=$(printf 'impl-%s' "$suffix" | cut -c1-32)
@@ -24,7 +26,7 @@ split() { herdr pane split "$1" --direction "$2" --cwd "$3" --no-focus | jq -r '
 # start <役割> <名前> <ペイン> <起動先> <モデル>
 start() {
   local out status
-  if out=$(herdr agent start "$2" --kind devin --pane "$3" --timeout 60000 -- --model "$5" 2>&1); then
+  if out=$(herdr agent start "$2" --kind devin --pane "$3" --timeout 60000 -- --model "$5" --config "$devin_cfg" --permission-mode accept-edits 2>&1); then
     status=started
   elif printf '%s' "$out" | grep -q agent_not_ready; then
     status=not_ready

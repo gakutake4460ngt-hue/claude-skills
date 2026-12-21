@@ -31,6 +31,8 @@ make_copy() {
   mkdir "$1/.audit"
 }
 
+# 許可の範囲: herdr-devin/permissions.json
+devin_cfg=$("$HOME/.claude/skills/herdr-devin/devin-config.sh")
 split() { herdr pane split "$1" --direction "$2" --cwd "$root" --no-focus | jq -r '.result.pane.pane_id'; }
 
 for n in 1 2 3 4; do make_copy "$root/devin-$n"; done
@@ -49,7 +51,7 @@ for pane in "$p1" "$p2" "$p3" "$p4"; do
   # agent start はペインの今のフォルダで起動する。先に自分の写しへ移る
   herdr pane run "$pane" "cd $(printf '%q' "$dir")" >/dev/null
   sleep 1
-  if out=$(herdr agent start "$name" --kind devin --pane "$pane" --timeout 60000 -- --model swe-2-1-max --permission-mode accept-edits 2>&1); then
+  if out=$(herdr agent start "$name" --kind devin --pane "$pane" --timeout 60000 -- --model swe-2-1-max --config "$devin_cfg" --permission-mode accept-edits 2>&1); then
     status=started
   elif printf '%s' "$out" | grep -q agent_not_ready; then
     status=not_ready

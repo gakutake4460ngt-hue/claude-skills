@@ -35,12 +35,14 @@ git -C "$dir" -c user.name=review -c user.email=review@localhost -c commit.gpgsi
 
 if [ -n "${SNAPSHOT_DIR:-}" ]; then echo "DIR=$dir"; exit 0; fi
 
+# 許可の範囲: herdr-devin/permissions.json
+devin_cfg=$("$HOME/.claude/skills/herdr-devin/devin-config.sh")
 suffix=$(printf '%s' "$HERDR_PANE_ID" | tr '[:upper:]' '[:lower:]' | tr -c 'a-z0-9' '-' | sed 's/-*$//')
 # 毎回新しい Devin にする (前の会話を持ち込まない)
 name=$(printf 'rev-%s-%s' "$(date +%H%M%S)" "$suffix" | cut -c1-32)
 pane=$(herdr pane split --current --direction down --cwd "$dir" --no-focus | jq -r '.result.pane.pane_id')
 
-if out=$(herdr agent start "$name" --kind devin --pane "$pane" --timeout 60000 -- --model swe-2-1-max 2>&1); then
+if out=$(herdr agent start "$name" --kind devin --pane "$pane" --timeout 60000 -- --model swe-2-1-max --config "$devin_cfg" --permission-mode accept-edits 2>&1); then
   status=started
 elif printf '%s' "$out" | grep -q agent_not_ready; then
   status=not_ready
